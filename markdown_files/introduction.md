@@ -1,4 +1,4 @@
-**@author: Bikram (https://github.com/bikram-sahu/Black-Scholes)**
+**@author: Bikram (https://github.com/bikram-sahu/black-scholes-explorer)**
 
 # The Black-Scholes option pricing formula for European options.
 
