@@ -38,7 +38,7 @@ def main():
     elif app_mode == "Derivation of Black-Scholes":
         readme_text.empty()
         st.markdown(get_file_content_as_string("BSM_equation_derivation.md"))
-        with st.beta_expander('Assumptions of Black-Scholes'):
+        with st.expander('Assumptions of Black-Scholes'):
             st.markdown(get_file_content_as_string("BSM_assumptions.md"))
 
     elif app_mode == "Show the source code":
@@ -107,7 +107,7 @@ def run_option_price():
 
     st.markdown(get_file_content_as_string("bs-analytical-formula.md"))
     st.markdown("**Calculate Option Price from Black-Scholes formula:**")
-    col1, col2, col3 = st.beta_columns(3)
+    col1, col2, col3 = st.columns(3)
     opt_type = col1.selectbox("Option type", ['call', 'put'])
     S = col2.number_input('Spot')
     X = col3.number_input('Strike')
@@ -118,8 +118,8 @@ def run_option_price():
         price = black_scholes(S, X, T, r, sigma, opt_type)
         st.write("Black-Scholes Option Price: ", price)
 
-    with st.beta_expander('Wish to learn more on how option price varies with respect to each parameter?'):
-        col1, col2 = st.beta_columns((3, 1))
+    with st.expander('Wish to learn more on how option price varies with respect to each parameter?'):
+        col1, col2 = st.columns((3, 1))
         var = col1.selectbox("Select a plot",
                              ["Select", "Option Price Vs Sigma", "Option Price Vs Stock Price", "Option Price Vs Time-to-Maturity"])
         option_type = col2.selectbox("Select a Option type", ['call', 'put'])
@@ -133,7 +133,7 @@ def run_option_price():
         V = black_scholes(S, X, T, r, sigma, option_type)
 
         if option_type == 'call':
-            col1, col2 = st.beta_columns((3, 1))
+            col1, col2 = st.columns((3, 1))
             col1.info('*You can vary other parameters from sidebar*')
             if S > X:
                 col2.success('In the Money!')
@@ -148,11 +148,11 @@ def run_option_price():
             ax.set(xlabel='Sigma', ylabel='Call Prices',
                    title='Option Prices Vs Sigma')
             st.pyplot(fig)
-            with st.beta_expander('Explain me!'):
+            with st.expander('Explain me!'):
                 st.write("Add Explaination")
 
         elif option_type == 'put':
-            col1, col2 = st.beta_columns((3, 1))
+            col1, col2 = st.columns((3, 1))
             col1.info('*You can vary other parameters from sidebar*')
             if S < X:
                 col2.success('In the Money!')
@@ -168,7 +168,7 @@ def run_option_price():
                    title='Option Prices Vs Sigma')
             st.pyplot(fig)
 
-            with st.beta_expander('Explain me!'):
+            with st.expander('Explain me!'):
                 st.write("Add Explaination")
 
     elif var == "Option Price Vs Stock Price":
@@ -186,7 +186,7 @@ def run_option_price():
         df.plot('Stock price', 'Option prices', kind='scatter', ax=ax)
         ax.set(title="Option Price Vs Stock Price")
         st.pyplot(fig)
-        with st.beta_expander('Explain me!'):
+        with st.expander('Explain me!'):
             st.write("Add Explaination")
 
     elif var == "Option Price Vs Time-to-Maturity":
@@ -198,7 +198,7 @@ def run_option_price():
         V = black_scholes(S, X, T, r, sigma, option_type)
 
         if option_type == 'call':
-            col1, col2 = st.beta_columns((3, 1))
+            col1, col2 = st.columns((3, 1))
             col1.info('*You can vary other parameters from sidebar*')
             if S > X:
                 col2.success('In the Money!')
@@ -212,11 +212,11 @@ def run_option_price():
             df.plot('T', 'Option prices', kind='scatter', ax=ax)
             ax.set(title="Option Price Vs Time-to-Maturity")
             st.pyplot(fig)
-            with st.beta_expander('Explain me!'):
+            with st.expander('Explain me!'):
                 st.write("Add Explaination")
         
         if option_type == 'put':
-            col1, col2 = st.beta_columns((3, 1))
+            col1, col2 = st.columns((3, 1))
             col1.info('*You can vary other parameters from sidebar*')
             if S < X:
                 col2.success('In the Money!')
@@ -230,7 +230,7 @@ def run_option_price():
             df.plot('T', 'Option prices', kind='scatter', ax=ax)
             ax.set(title="Option Price Vs Time-to-Maturity")
             st.pyplot(fig)
-            with st.beta_expander('Explain me!'):
+            with st.expander('Explain me!'):
                 st.write("Add Explaination")
 
 
@@ -323,7 +323,7 @@ def run_delta():
            title='Delta for European Call & Put Option')
 
     st.pyplot(fig)
-    with st.beta_expander('Explain me!'):
+    with st.expander('Explain me!'):
         st.write("Add Explaination")
 
     S = np.arange(10, 200, 1)
@@ -348,7 +348,7 @@ def run_delta():
            title='Delta for European Call & Put Option')
 
     st.pyplot(fig)
-    with st.beta_expander('Explain me!'):
+    with st.expander('Explain me!'):
         st.write("Add Explaination")
 
     S = 110
@@ -374,7 +374,7 @@ def run_delta():
            title='Delta for European Call & Put Option as a function of Time-to-Maturity')
 
     st.pyplot(fig)
-    with st.beta_expander('Explain me!'):
+    with st.expander('Explain me!'):
         st.write("Add Explaination")
 
 
@@ -412,7 +412,7 @@ def run_gamma():
            title='Gamma for European Call Options as Time-to-Maturity varies')
 
     st.pyplot(fig)
-    with st.beta_expander('Explain me!'):
+    with st.expander('Explain me!'):
         st.write("Add Explaination")
 
     S = 110
@@ -437,7 +437,7 @@ def run_gamma():
     ax.set(xlabel='Time-to-Maturity', ylabel='gamma',
            title='Gamma for European Call & Put Option as a function of Time-to-Maturity')
     st.pyplot(fig)
-    with st.beta_expander('Explain me!'):
+    with st.expander('Explain me!'):
         st.write("Add Explaination")
 
 
@@ -474,7 +474,7 @@ def run_vega():
     ax.set(xlabel='stock price', ylabel='vega',
            title='Vega for European Call Options as Time-to-Maturity varies')
     st.pyplot(fig)
-    with st.beta_expander('Explain me!'):
+    with st.expander('Explain me!'):
         st.write("Add Explaination")
 
     S = 110
@@ -499,7 +499,7 @@ def run_vega():
     ax.set(xlabel='Time-to-Maturity', ylabel='vega',
            title='Vega for European Call & Put Option as a function of Time-to-Maturity')
     st.pyplot(fig)
-    with st.beta_expander('Explain me!'):
+    with st.expander('Explain me!'):
         st.write("Add Explaination")
 
 
@@ -536,7 +536,7 @@ def run_theta():
            title='Theta for European Call Options as Time-to-Maturity varies')
 
     st.pyplot(fig)
-    with st.beta_expander('Explain me!'):
+    with st.expander('Explain me!'):
         st.write("Add Explaination")
 
     S = 110
@@ -562,7 +562,7 @@ def run_theta():
            title='Theta for European Call & Put Option as a function of Time-to-Maturity')
 
     st.pyplot(fig)
-    with st.beta_expander('Explain me!'):
+    with st.expander('Explain me!'):
         st.write("Add Explaination")
 
 
@@ -577,7 +577,7 @@ def run_monte_carlo():
            "Select **Implementation** from dropdown box to see the results of Monte Carlo Simulation.")
     elif var == "Implementation":
         st.write('**Enter the parameter values below!**')
-        col1, col2, col3 = st.beta_columns(3)
+        col1, col2, col3 = st.columns(3)
         #opt_type = col1.selectbox("Option type", ['call', 'put'])
         S0 = col1.number_input('Spot', 110)
         K = col2.number_input('Strike', 100)
@@ -615,7 +615,7 @@ def run_monte_carlo():
 def value_at_risk():
 
     st.markdown(get_file_content_as_string("var.md"))
-    col1, col2, col3 = st.beta_columns(3)
+    col1, col2, col3 = st.columns(3)
     ticker_sym = col1.text_input('Enter a ticker symbol')
     start_date = col2.date_input('Start date')
     end_date = col3.date_input('End date')
@@ -704,7 +704,7 @@ def delta_hedging():
     $$
     where ESP denotes the equivalent stock position or "dollar" delta.
     ''')
-    with st.beta_expander('Example'):
+    with st.expander('Example'):
         notional = 100
         Delta = [0.5]
         Gamma = [0.13]
@@ -712,7 +712,7 @@ def delta_hedging():
         Spot = [100]
         Strike = 100
         Sigma = [16]
-        col1, col2, col3, col4 = st.beta_columns(4)
+        col1, col2, col3, col4 = st.columns(4)
         with col1:
             st.write('Notional =', notional)
             st.write('Delta =', Delta[0])
@@ -728,7 +728,7 @@ def delta_hedging():
         
         st.markdown('## Cases')
         
-        col1, col2, col3, col4 = st.beta_columns(4)
+        col1, col2, col3, col4 = st.columns(4)
         Delta.append(col1.number_input('Delta', value = 0.6))
         Gamma.append(col1.number_input('Gamma', value = 0.09))
         Vega.append(col1.number_input('Vega', value = 0.8))
