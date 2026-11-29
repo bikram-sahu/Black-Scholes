@@ -1,4 +1,4 @@
-from numpy.lib.shape_base import column_stack
+from numpy import column_stack
 import streamlit as st
 import numpy as np
 from scipy.stats import norm
@@ -12,12 +12,12 @@ sns.set()
 
 
 def get_file_content_as_string(path):
-    url = 'https://raw.githubusercontent.com/bikram-sahu/Black-scholes/main/markdown_files/' + path
+    url = 'https://raw.githubusercontent.com/bikram-sahu/black-scholes-explorer/main/markdown_files/' + path
     response = urllib.request.urlopen(url)
     return response.read().decode("utf-8")
 
 def display_source_code(path):
-    url = 'https://raw.githubusercontent.com/bikram-sahu/Black-scholes/main/' + path
+    url = 'https://raw.githubusercontent.com/bikram-sahu/black-scholes-explorer/main/' + path
     response = urllib.request.urlopen(url)
     return response.read().decode("utf-8")
 
@@ -39,7 +39,7 @@ def main():
         readme_text.empty()
         st.markdown(get_file_content_as_string("BSM_equation_derivation.md"))
         with st.beta_expander('Assumptions of Black-Scholes'):
-            st.markdown(get_file_content_as_string("BSM_assupmtions.md"))
+            st.markdown(get_file_content_as_string("BSM_assumptions.md"))
 
     elif app_mode == "Show the source code":
         readme_text.empty()
@@ -572,7 +572,7 @@ def run_monte_carlo():
 
     if var == "Algorithm":
        st.markdown(get_file_content_as_string("monte_carlo_algo.md"))
-       st.markdown("[Click here to access the Jupyter notebook of the code implemented.](https://github.com/bikram-sahu/Black-Scholes/blob/main/jupyter_notebooks/Monte-Carlo-BSM.ipynb)")
+       st.markdown("[Click here to access the Jupyter notebook of the code implemented.](https://github.com/bikram-sahu/black-scholes-explorer/blob/main/jupyter_notebooks/Monte-Carlo-BSM.ipynb)")
        st.markdown(
            "Select **Implementation** from dropdown box to see the results of Monte Carlo Simulation.")
     elif var == "Implementation":
@@ -664,7 +664,7 @@ def iv_vs_strike():
         asset of an option is further out of the money (OTM) or in the money (ITM), compared to at the money (ATM).
 
         ''')
-    url = 'https://github.com/bikram-sahu/Black-Scholes/blob/main/strike-vs-iv.xls?raw=true'
+    url = 'https://github.com/bikram-sahu/black-scholes-explorer/blob/main/strike-vs-iv.xls?raw=true'
     data = pd.read_excel(url)
     fig, ax = plt.subplots()
     data.plot('STRIKE PRICE', 'IV', kind='line',
